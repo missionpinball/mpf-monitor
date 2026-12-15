@@ -507,6 +507,72 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="service_inspector_tab">
+      <attribute name="title">
+       <string>Service</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_service">
+       <item>
+        <widget class="QGroupBox" name="service_controls_group_box">
+         <property name="title">
+          <string>Service Menu Controls:</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_service">
+          <item row="0" column="1">
+           <widget class="QPushButton" name="service_up_button">
+            <property name="text">
+             <string>Up (+)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QPushButton" name="service_esc_button">
+            <property name="text">
+             <string>Escape / Back</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="service_enter_button">
+            <property name="text">
+             <string>Enter / Select
+(Start Service)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QPushButton" name="service_down_button">
+            <property name="text">
+             <string>Down (-)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="service_start_button">
+         <property name="text">
+          <string>Start
+(Exit Service)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_service">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
   </layout>
