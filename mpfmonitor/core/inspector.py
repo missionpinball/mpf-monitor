@@ -63,6 +63,18 @@ class InspectorWindow(QWidget):
         self.attach_inspector_tab_signals()
         self.attach_monitor_tab_signals()
         self.attach_layer_tab_signals()
+        self.attach_service_tab_signals()
+
+    def attach_service_tab_signals(self):
+        self.ui.service_up_button.clicked.connect(lambda: self.send_service_event("up"))
+        self.ui.service_down_button.clicked.connect(lambda: self.send_service_event("down"))
+        self.ui.service_enter_button.clicked.connect(lambda: self.send_service_event("enter"))
+        self.ui.service_esc_button.clicked.connect(lambda: self.send_service_event("esc"))
+        self.ui.service_start_button.released.connect(lambda: self.mpfmon.bcp.send("trigger", name="sw_start_inactive"))
+
+    def send_service_event(self, button_name: str):
+        event_name = f"sw_service_{button_name}_active"
+        self.mpfmon.bcp.send("trigger", name=event_name)
 
     def attach_inspector_tab_signals(self):
         self.ui.toggle_inspector_button.clicked.connect(self.toggle_inspector_mode)
