@@ -559,6 +559,13 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="end_game_button">
+         <property name="text">
+          <string>End Game</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <spacer name="verticalSpacer_service">
          <property name="orientation">
           <enum>Qt::Vertical</enum>

@@ -71,6 +71,7 @@ class InspectorWindow(QWidget):
         self.ui.service_enter_button.clicked.connect(lambda: self.send_service_event("enter"))
         self.ui.service_esc_button.clicked.connect(lambda: self.send_service_event("esc"))
         self.ui.service_start_button.released.connect(lambda: self.mpfmon.bcp.send("trigger", name="sw_start_inactive"))
+        self.ui.end_game_button.released.connect(lambda: self.mpfmon.bcp.send("trigger", name="end_game"))
 
     def send_service_event(self, button_name: str):
         event_name = f"sw_service_{button_name}_active"
