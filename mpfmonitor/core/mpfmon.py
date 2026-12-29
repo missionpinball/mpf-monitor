@@ -403,10 +403,7 @@ class MPFMonitor():
             elif cmd == 'monitored_event':
                 self.event_window.add_event_to_model(**kwargs)
                 added_events = True
-            elif cmd in ('mode_start', 'mode_stop', 'mode_list'):
-                if 'running_modes' not in kwargs:
-                    # ignore mode_start/stop on newer MPF versions
-                    continue
+            elif cmd == 'mode_list':
                 self.mode_window.process_mode_update(kwargs['running_modes'])
             elif cmd == 'reset':
                 self.reset_connection()
@@ -415,6 +412,10 @@ class MPFMonitor():
                 self.variables_window.update_variable("player", kwargs["name"], kwargs["value"])
             elif cmd == 'machine_variable':
                 self.variables_window.update_variable("machine", kwargs["name"], kwargs["value"])
+            elif cmd == 'error':
+                self.log.error("BCP Error from MPF: %s (command: %s)",
+                               kwargs.get('message', kwargs.get('error')),
+                               kwargs.get('command', kwargs.get('cmd')))
 
         if added_events:
             self.event_window.update_events()
