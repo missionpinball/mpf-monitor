@@ -29,6 +29,7 @@ class BCPClient(object):
         self.socket = None
         self.sending_thread = None
         self.receive_thread = None
+        self._connect_thread = None
         self.connection_thread_running = False
         self.done = False
         self.last_time = datetime.now()
@@ -36,9 +37,8 @@ class BCPClient(object):
         self.simulate = simulate
         self.caching_enabled = cache
 
-        try:
-            self.cache_file_location = os.path.join(self.mpfmon.machine_path, "monitor", "cache.txt")
-        except FileNotFoundError:
+        self.cache_file_location = os.path.join(self.mpfmon.machine_path, "monitor", "cache.txt")
+        if self.caching_enabled and not os.path.isdir(os.path.dirname(self.cache_file_location)):
             self.simulate = False
             self.caching_enabled = False
 
@@ -54,8 +54,8 @@ class BCPClient(object):
         """Starts the connection process in a separate thread."""
         if not self.connection_thread_running:
             self.connection_thread_running = True
-            self.connection_thread = threading.Thread(target=self.connection_thread, daemon=True)
-            self.connection_thread.start()
+            self._connect_thread = threading.Thread(target=self.connection_thread, daemon=True)
+            self._connect_thread.start()
 
     def connection_thread(self):
         """The main loop for the BCP client running in a separate thread."""
@@ -171,11 +171,6 @@ class BCPClient(object):
 
         if not self.mpfmon.thread_stopper.is_set():
             self.mpfmon.handle_mpf_disconnected()
-
-    def disconnect(self):
-        if not self.connected:
-            self.log.info("Disconnecting from BCP")
-            self.sending_queue.put('goodbye', None)
 
     def close(self):
         try:

@@ -153,6 +153,16 @@ class TestPfWidgetColorFuncs(unittest.TestCase):
 
         self.assertEqual(q_brush_out, expected_q_brush_out, 'Brush is not returning correct value')
 
+    def test_empty_device_data(self):
+        mock_widget = DeviceNode()
+        mock_widget.setData({})
+        mock_widget.setType('shot')
+
+        expected_q_brush_out = QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle.SolidPattern)
+        q_brush_out = mock_widget.get_colored_brush(255)
+
+        self.assertEqual(q_brush_out, expected_q_brush_out)
+
 
 class TestPfWidgetGetAndDestroy(unittest.TestCase):
 

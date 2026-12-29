@@ -53,9 +53,12 @@ class DeviceNode:
 
         self._data = data
 
-        state_str = str(list(self._data.values())[0])
-        if len(self._data) > 1:
-            state_str = state_str + " {…}"
+        if self._data:
+            state_str = str(next(iter(self._data.values())))
+            if len(self._data) > 1:
+                state_str = state_str + " {…}"
+        else:
+            state_str = ""
         self.q_state.setData(state_str, Qt.ItemDataRole.DisplayRole)
 
         for row in self._data:
@@ -149,7 +152,7 @@ class DeviceNode:
                 return QBrush(QColor(0, 0, 0, alpha), Qt.BrushStyle.SolidPattern)
         else:
             # Get first parameter and draw as white if it evaluates True
-            state = bool(list(data.values())[0])
+            state = bool(next(iter(data.values()), False))
             if state:
                 return QBrush(QColor(255, 255, 255, alpha), Qt.BrushStyle.SolidPattern)
             else:
