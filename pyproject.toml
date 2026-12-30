@@ -39,7 +39,7 @@ homepage = "https://missionpinball.org"
 monitor = "mpfmonitor.commands.monitor:get_command"
 
 [project.scripts]
-mpf-monitor = "mpfmonitor.commands.monitor:main"
+mpf-monitor = "mpfmonitor.commands.monitor:Command.from_cli"
 
 [tool.setuptools]
 include-package-data = true
