@@ -1,20 +1,39 @@
 """Starts the MPF Monitor."""
 
 import argparse
+from datetime import datetime
+import errno
 import logging
 import os
 import socket
 import sys
 import threading
-from datetime import datetime
 import time
 
-import errno
 from mpfmonitor._version import __version__
+
+
+def get_command():
+    """Return command name and entry point for MPF."""
+    return 'monitor', Command.from_mpf
+
 
 class Command(object):
 
     """Runs the MPF Monitor."""
+
+    @classmethod
+    def from_mpf(cls, _mpf_path, machine_path, args):
+        """Entry point for MPF's 'mpf.command' plugin hook."""
+        return cls(machine_path=machine_path or os.getcwd(), args=args)
+
+    @classmethod
+    def from_cli(cls, argv=None):
+        """Entry point for the standalone 'mpf-monitor' console script."""
+        parser = argparse.ArgumentParser(prog="mpf-monitor", add_help=False)
+        parser.add_argument("machine_path", nargs="?", default=None)
+        known, remaining = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
+        return cls(machine_path=known.machine_path or os.getcwd(), args=remaining)
 
     # pylint: disable-msg=too-many-locals
     def __init__(self, machine_path, args):
@@ -154,21 +173,3 @@ class Command(object):
         logging.info("All child threads stopped.")
 
         sys.exit()
-
-    @classmethod
-    def from_mpf(cls, _mpf_path, machine_path, args):
-        """Entry point for MPF's 'mpf.command' plugin hook."""
-        return cls(machine_path=machine_path or os.getcwd(), args=args)
-
-    @classmethod
-    def from_cli(cls, argv=None):
-        """Entry point for the standalone 'mpf-monitor' console script."""
-        parser = argparse.ArgumentParser(prog="mpf-monitor", add_help=False)
-        parser.add_argument("machine_path", nargs="?", default=None)
-        known, remaining = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
-        return cls(machine_path=known.machine_path or os.getcwd(), args=remaining)
-
-
-def get_command():
-    """Return command name and entry point for MPF."""
-    return 'monitor', Command.from_mpf
