@@ -14,9 +14,11 @@ from mpfmonitor._version import __version__
 
 class Command(object):
 
+    """Runs the MPF Monitor."""
+
     # pylint: disable-msg=too-many-locals
-    def __init__(self, _mpf_path, machine_path, args):
-        parser = argparse.ArgumentParser(description='Starts the MPF Monitor')
+    def __init__(self, machine_path, args):
+        parser = argparse.ArgumentParser(prog="mpf-monitor", description='Starts the MPF Monitor')
 
         parser.add_argument("-l",
                             action="store", dest="logfile",
@@ -52,7 +54,7 @@ class Command(object):
                             default=logging.INFO, help="Enables verbose logging to the log file")
 
         parser.add_argument("-V",
-                            action="store_true", dest="consoleloglevel",
+                            action="store_const", dest="consoleloglevel", const=logging.DEBUG,
                             default=logging.INFO,
                             help="Enables verbose logging to the console. Do NOT use on Windows platforms")
 
@@ -75,6 +77,7 @@ class Command(object):
             print(f'MPF Monitor v{__version__}')
             sys.exit(0)
 
+        machine_path = os.path.abspath(machine_path)
         args.configfile = "{}.yaml".format(args.configfile)
 
         # Configure logging. Creates a logfile and logs to the console.
@@ -152,11 +155,20 @@ class Command(object):
 
         sys.exit()
 
-def get_command():
-    return 'monitor', Command
+    @classmethod
+    def from_mpf(cls, _mpf_path, machine_path, args):
+        """Entry point for MPF's 'mpf.command' plugin hook."""
+        return cls(machine_path=machine_path or os.getcwd(), args=args)
 
-# Standalone entry point for the mpf-monitor console script
-def main():
-    machine_path = os.getcwd()
-    cli_args = sys.argv[1:]
-    Command(_mpf_path=None, machine_path=machine_path, args=cli_args)
+    @classmethod
+    def from_cli(cls, argv=None):
+        """Entry point for the standalone 'mpf-monitor' console script."""
+        parser = argparse.ArgumentParser(prog="mpf-monitor", add_help=False)
+        parser.add_argument("machine_path", nargs="?", default=None)
+        known, remaining = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
+        return cls(machine_path=known.machine_path or os.getcwd(), args=remaining)
+
+
+def get_command():
+    """Return command name and entry point for MPF."""
+    return 'monitor', Command.from_mpf
