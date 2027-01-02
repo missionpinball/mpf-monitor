@@ -30,13 +30,17 @@ class Command(object):
     @classmethod
     def from_cli(cls, argv=None):
         """Entry point for the standalone 'mpf-monitor' console script."""
-        parser = argparse.ArgumentParser(prog="mpf-monitor", add_help=False)
-        parser.add_argument("machine_path", nargs="?", default=None)
-        known, remaining = parser.parse_known_args(argv if argv is not None else sys.argv[1:])
-        return cls(machine_path=known.machine_path or os.getcwd(), args=remaining)
+        raw_args = list(argv if argv is not None else sys.argv[1:])
+        machine_path = None
+        if raw_args and not raw_args[0].startswith("-") and raw_args[0] != "help":
+            machine_path = raw_args.pop(0)
+        return cls(machine_path=machine_path or os.getcwd(), args=raw_args)
 
     # pylint: disable-msg=too-many-locals
     def __init__(self, machine_path, args):
+        if args and args[0] == "help":
+            args = ["--help"]
+
         parser = argparse.ArgumentParser(prog="mpf-monitor", description='Starts the MPF Monitor')
 
         parser.add_argument("-l",
