@@ -1,6 +1,6 @@
 # mpf-monitor
-__version__ = '1.0.1'
-__short_version__ = '1.0'
+__version__ = '1.1.0.dev1'
+__short_version__ = '1.1'
 __bcp_version__ = '1.1'
 __config_version__ = '6'
 
